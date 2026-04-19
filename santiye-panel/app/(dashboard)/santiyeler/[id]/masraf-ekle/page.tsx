@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react'
 import { masrafEkle } from '@/lib/actions/masraf'
+import SesliKomut from '@/components/ai/SesliKomut'
 
 const KATEGORILER = [
   {
@@ -271,6 +272,26 @@ export default function MasrafEklePage() {
             </p>
           </div>
         )}
+      </div>
+
+      {/* SESLİ KOMUT */}
+      <div className="kart border-dashed border-vurgu/30">
+        <SesliKomut
+          onSonuc={(sonuc) => {
+            if (sonuc.tutar) setTutar(String(sonuc.tutar))
+            if (sonuc.tarih) setTarih(sonuc.tarih)
+            if (sonuc.kategori) {
+              setKategori(sonuc.kategori)
+              setAltKategori(sonuc.altKategori || '')
+            }
+            if (sonuc.odemeYontemi) setOdemeYontemi(sonuc.odemeYontemi)
+            if (sonuc.aciklama) setAciklama(sonuc.aciklama)
+          }}
+          onSoru={(soru) => {
+            // Soru sorulduğunda chatbot'a yönlendirilebilir
+            alert(`Soru: ${soru}\n\nBu özellik yakında eklenecek!`)
+          }}
+        />
       </div>
 
       {/* MASRAF FORMU */}

@@ -3,6 +3,8 @@ import Link from 'next/link'
 import KarKarti from '@/components/ui/KarKarti'
 import StatBadge from '@/components/ui/StatBadge'
 import MasrafDagilimi from '@/components/charts/MasrafDagilimi'
+import ChatBot from '@/components/ai/ChatBot'
+import TahminKarti from '@/components/ai/TahminKarti'
 import { formatTL, formatTarihKisa, durumEtiket, durumRenk, kategoriEtiket, kategoriRenk } from '@/lib/utils/formatters'
 
 export default async function DashboardPage() {
@@ -124,8 +126,8 @@ export default async function DashboardPage() {
         buyuk
       />
 
-      {/* Alt Bölüm: Pasta Grafik + Son Masraflar */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {/* Alt Bölüm: Pasta Grafik + Son Masraflar + AI Tahmin */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Pasta Grafik — Kategori Dağılımı */}
         <MasrafDagilimi
           data={Object.entries(kategoriToplam).map(([kat, val]) => ({
@@ -177,6 +179,13 @@ export default async function DashboardPage() {
             </div>
           )}
         </div>
+
+        {/* AI Tahmin Kartı */}
+        <TahminKarti
+          toplamHakedis={toplamHakedis}
+          toplamMasraf={toplamMasraf}
+          aylikVeriler={[]}
+        />
       </div>
 
       {/* Şantiye Listesi Özet */}
