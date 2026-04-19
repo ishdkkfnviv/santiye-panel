@@ -1,6 +1,5 @@
 import Sidebar from '@/components/layout/Sidebar'
 import Header from '@/components/layout/Header'
-import ChatBot from '@/components/ai/ChatBot'
 
 export default function DashboardLayout({
   children,
@@ -16,7 +15,6 @@ export default function DashboardLayout({
           {children}
         </main>
       </div>
-      <ChatBot />
     </div>
   )
 }

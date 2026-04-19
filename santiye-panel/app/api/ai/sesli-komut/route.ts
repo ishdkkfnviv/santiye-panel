@@ -1,24 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { geminiModel, SESLI_KOMUT_PROMPT } from '@/lib/ai/prompts'
+import { extractJsonPayload, requireAiUser } from '@/lib/ai/utils'
 
 export async function POST(request: NextRequest) {
   try {
+    const auth = await requireAiUser()
+    if (auth.response) return auth.response
+
     const { metin } = await request.json()
 
     if (!metin) {
       return NextResponse.json({ error: 'Metin gerekli' }, { status: 400 })
     }
 
-    const prompt = SESLI_KOMUT_PROMPT.replace('{metin}', metin)
+    const prompt = `${SESLI_KOMUT_PROMPT}\n\nKULLANICI_METNI:\n${JSON.stringify(metin)}`
     const result = await geminiModel.generateContent(prompt)
     const yanit = result.response.text()
 
-    // JSON parse et
     try {
-      const parsed = JSON.parse(yanit.trim())
+      const parsed = JSON.parse(extractJsonPayload(yanit))
       return NextResponse.json(parsed)
     } catch {
-      // JSON değilse manuel parse
       return NextResponse.json({
         intent: 'bilinmiyor',
         entities: {},

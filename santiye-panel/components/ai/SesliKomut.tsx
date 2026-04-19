@@ -6,9 +6,9 @@ interface SesliKomutProps {
   onSonuc: (sonuc: {
     tutar?: number
     kategori?: string
-    altKategori?: string
+    alt_kategori?: string
     tarih?: string
-    odemeYontemi?: string
+    odeme_yontemi?: string
     aciklama?: string
   }) => void
   onSoru?: (soru: string) => void
@@ -147,8 +147,8 @@ export default function SesliKomut({ onSonuc, onSoru }: SesliKomutProps) {
             {aiAnaliz.entities.kategori && (
               <div><span className="text-metin-3">Kategori:</span> <span className="text-metin-1">{aiAnaliz.entities.kategori}</span></div>
             )}
-            {aiAnaliz.entities.odemeYontemi && (
-              <div><span className="text-metin-3">Ödeme:</span> <span className="text-metin-1">{aiAnaliz.entities.odemeYontemi}</span></div>
+            {aiAnaliz.entities.odeme_yontemi && (
+              <div><span className="text-metin-3">Ödeme:</span> <span className="text-metin-1">{aiAnaliz.entities.odeme_yontemi}</span></div>
             )}
           </div>
         </div>

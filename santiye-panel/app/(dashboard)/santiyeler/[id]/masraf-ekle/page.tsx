@@ -282,9 +282,9 @@ export default function MasrafEklePage() {
             if (sonuc.tarih) setTarih(sonuc.tarih)
             if (sonuc.kategori) {
               setKategori(sonuc.kategori)
-              setAltKategori(sonuc.altKategori || '')
+              setAltKategori(sonuc.alt_kategori || '')
             }
-            if (sonuc.odemeYontemi) setOdemeYontemi(sonuc.odemeYontemi)
+            if (sonuc.odeme_yontemi) setOdemeYontemi(sonuc.odeme_yontemi)
             if (sonuc.aciklama) setAciklama(sonuc.aciklama)
           }}
           onSoru={(soru) => {

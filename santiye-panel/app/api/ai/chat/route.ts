@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { geminiModel, hazirlaContext, CHAT_PROMPT } from '@/lib/ai/prompts'
+import { requireAiUser } from '@/lib/ai/utils'
 
 export async function POST(request: NextRequest) {
   try {
+    const auth = await requireAiUser()
+    if (auth.response) return auth.response
+
     const { mesaj, context } = await request.json()
 
     if (!mesaj) {

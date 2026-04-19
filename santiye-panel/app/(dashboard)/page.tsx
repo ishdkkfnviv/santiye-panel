@@ -3,8 +3,8 @@ import Link from 'next/link'
 import KarKarti from '@/components/ui/KarKarti'
 import StatBadge from '@/components/ui/StatBadge'
 import MasrafDagilimi from '@/components/charts/MasrafDagilimi'
-import ChatBot from '@/components/ai/ChatBot'
 import TahminKarti from '@/components/ai/TahminKarti'
+import ChatBot from '@/components/ai/ChatBot'
 import { formatTL, formatTarihKisa, durumEtiket, durumRenk, kategoriEtiket, kategoriRenk } from '@/lib/utils/formatters'
 
 export default async function DashboardPage() {
@@ -232,6 +232,19 @@ export default async function DashboardPage() {
           </Link>
         </div>
       )}
+      <ChatBot
+        contextData={{
+          toplamHakedis,
+          toplamMasraf,
+          kategoriDagilimi: kategoriToplam,
+          santiyeler: (santiyeler || []).map((s) => ({ ad: s.ad, durum: s.durum })),
+          sonMasraflar: (sonMasraflar || []).map((m) => ({
+            aciklama: m.aciklama || kategoriEtiket[m.kategori] || 'Masraf',
+            tutar: Number(m.tutar),
+            tarih: m.tarih,
+          })),
+        }}
+      />
     </div>
   )
 }
